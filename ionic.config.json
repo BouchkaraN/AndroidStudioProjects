@@ -1,0 +1,7 @@
+{
+  "name": "gestion-etudiants",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
