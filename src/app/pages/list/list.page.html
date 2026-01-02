@@ -1,0 +1,65 @@
+<!-- src/app/pages/list/list.page.html (AMÉLIORÉ) -->
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Liste des Étudiants</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="goToAddPage()">
+        <ion-icon slot="icon-only" name="add-circle"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Message si aucun étudiant -->
+  <div *ngIf="etudiants.length === 0" class="empty-state">
+    <ion-icon name="school-outline" class="empty-icon"></ion-icon>
+    <h2>Aucun étudiant</h2>
+    <p>Commencez par ajouter votre premier étudiant</p>
+    <ion-button expand="block" (click)="goToAddPage()">
+      <ion-icon slot="start" name="add-circle"></ion-icon>
+      Ajouter un étudiant
+    </ion-button>
+  </div>
+
+  <!-- Liste des étudiants -->
+  <ion-list *ngIf="etudiants.length > 0">
+    <ion-item-sliding *ngFor="let etudiant of etudiants">
+      <ion-item>
+        <ion-avatar slot="start">
+          <div class="avatar-placeholder">
+            {{ etudiant.nom.charAt(0) }}{{ etudiant.prenom.charAt(0) }}
+          </div>
+        </ion-avatar>
+        <ion-label>
+          <h2>{{ etudiant.nom }} {{ etudiant.prenom }}</h2>
+          <p>{{ etudiant.email }}</p>
+        </ion-label>
+      </ion-item>
+      
+      <ion-item-options side="end">
+        <ion-item-option color="primary" (click)="goToEditPage(etudiant.id)">
+          <ion-icon slot="icon-only" name="create"></ion-icon>
+        </ion-item-option>
+        <ion-item-option color="danger" (click)="deleteEtudiant(etudiant.id)">
+          <ion-icon slot="icon-only" name="trash"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <!-- FAB Button (alternative) -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="goToAddPage()" color="success">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

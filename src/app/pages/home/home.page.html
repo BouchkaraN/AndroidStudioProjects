@@ -1,0 +1,63 @@
+<!-- src/app/pages/home/home.page.html -->
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Gestion des Étudiants</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <ion-icon name="school" class="hero-icon"></ion-icon>
+    <h1>Bienvenue</h1>
+    <p>Application de gestion des étudiants</p>
+  </div>
+
+  <!-- Menu Cards -->
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" size-md="6" *ngFor="let item of menuItems">
+        <ion-card button (click)="navigateTo(item.route)" class="menu-card">
+          <ion-card-content>
+            <div class="card-icon-wrapper">
+              <ion-icon [name]="item.icon" [color]="item.color" class="card-icon"></ion-icon>
+            </div>
+            <ion-card-title>{{ item.title }}</ion-card-title>
+            <p>{{ item.description }}</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- Info Section -->
+  <div class="info-section">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-subtitle>À propos</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <p>Cette application vous permet de gérer facilement vos étudiants :</p>
+        <ion-list lines="none">
+          <ion-item>
+            <ion-icon name="checkmark-circle" slot="start" color="success"></ion-icon>
+            <ion-label>Ajouter de nouveaux étudiants</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="checkmark-circle" slot="start" color="success"></ion-icon>
+            <ion-label>Modifier les informations</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="checkmark-circle" slot="start" color="success"></ion-icon>
+            <ion-label>Supprimer des enregistrements</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="checkmark-circle" slot="start" color="success"></ion-icon>
+            <ion-label>Consulter la liste complète</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

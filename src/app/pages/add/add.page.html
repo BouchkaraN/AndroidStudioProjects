@@ -1,0 +1,98 @@
+<!-- src/app/pages/add/add.page.html (AMÉLIORÉ) -->
+
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/list"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Ajouter un Étudiant</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="form-container">
+    <div class="form-header">
+      <ion-icon name="person-add" class="header-icon"></ion-icon>
+      <h2>Nouveau Profil Étudiant</h2>
+      <p>Remplissez les informations de l'étudiant</p>
+    </div>
+
+    <form [formGroup]="etudiantForm" (ngSubmit)="saveEtudiant()">
+      <ion-list lines="full" class="ion-no-margin">
+        <ion-item>
+          <ion-input 
+            label="Nom" 
+            labelPlacement="floating" 
+            formControlName="nom" 
+            type="text" 
+            required
+            [class.ion-invalid]="etudiantForm.get('nom')?.invalid && etudiantForm.get('nom')?.touched"
+            [class.ion-valid]="etudiantForm.get('nom')?.valid && etudiantForm.get('nom')?.touched">
+          </ion-input>
+        </ion-item>
+        <ion-note 
+          *ngIf="etudiantForm.get('nom')?.invalid && etudiantForm.get('nom')?.touched" 
+          color="danger" 
+          class="ion-padding-start">
+          Le nom est obligatoire
+        </ion-note>
+
+        <ion-item>
+          <ion-input 
+            label="Prénom" 
+            labelPlacement="floating" 
+            formControlName="prenom" 
+            type="text" 
+            required
+            [class.ion-invalid]="etudiantForm.get('prenom')?.invalid && etudiantForm.get('prenom')?.touched"
+            [class.ion-valid]="etudiantForm.get('prenom')?.valid && etudiantForm.get('prenom')?.touched">
+          </ion-input>
+        </ion-item>
+        <ion-note 
+          *ngIf="etudiantForm.get('prenom')?.invalid && etudiantForm.get('prenom')?.touched" 
+          color="danger" 
+          class="ion-padding-start">
+          Le prénom est obligatoire
+        </ion-note>
+
+        <ion-item>
+          <ion-input 
+            label="Email" 
+            labelPlacement="floating" 
+            formControlName="email" 
+            type="email" 
+            required
+            [class.ion-invalid]="etudiantForm.get('email')?.invalid && etudiantForm.get('email')?.touched"
+            [class.ion-valid]="etudiantForm.get('email')?.valid && etudiantForm.get('email')?.touched">
+          </ion-input>
+        </ion-item>
+        <ion-note 
+          *ngIf="etudiantForm.get('email')?.invalid && etudiantForm.get('email')?.touched" 
+          color="danger" 
+          class="ion-padding-start">
+          Veuillez entrer un email valide
+        </ion-note>
+      </ion-list>
+
+      <div class="ion-padding">
+        <ion-button 
+          expand="block" 
+          type="submit" 
+          color="success"
+          [disabled]="etudiantForm.invalid">
+          <ion-icon slot="start" name="checkmark-circle"></ion-icon>
+          Enregistrer
+        </ion-button>
+        
+        <ion-button 
+          expand="block" 
+          fill="outline" 
+          color="medium"
+          routerLink="/list">
+          <ion-icon slot="start" name="close-circle"></ion-icon>
+          Annuler
+        </ion-button>
+      </div>
+    </form>
+  </div>
+</ion-content>
